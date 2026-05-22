@@ -1,6 +1,6 @@
 # Source Address Client
 
-&copy; 2023 Ian Pilcher <<arequipeno@gmail.com>>
+&copy; 2023, 2026 Ian Pilcher <<arequipeno@gmail.com>>
 
 Listens for IPv4 source address announcements from the
 [Source Address Daemon](https://github.com/ipilcher/sad) and reconfigures local
@@ -42,7 +42,7 @@ Create the `sac` user (and group).
 # useradd -c 'Source Address Client' -d /tmp -M -r -s /usr/sbin/nologin sac
 ```
 
-Install the Python modules.
+Install the Python modules.  (Adjust the Python version to match your system.)
 
 ```
 # mkdir -p /usr/local/lib64/python3.11/site-packages

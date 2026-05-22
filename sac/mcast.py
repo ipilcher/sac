@@ -5,7 +5,7 @@
 #
 #	Multicast stuff
 #
-#       Copyright 2023 Ian Pilcher <arequipeno@gmail.com>
+#       Copyright 2023, 2026 Ian Pilcher <arequipeno@gmail.com>
 #
 
 
@@ -125,8 +125,15 @@ def init(cfg, insecure):
               socket.if_indextoname(ifindex), src, mcast_addr, mcast_port));
 
 
+def set_timeout(timeout):
+    _socket.settimeout(timeout)
+
+
 def recv():
-    msg, addr = _socket.recvfrom(256)
+    try:
+        msg, addr = _socket.recvfrom(256)
+    except socket.timeout:
+        return None
     msg_len = len(msg)
     _LOG.debug(f'Received {msg_len} bytes from {addr[0]}:{addr[1]}')
     if len(msg) != 4:

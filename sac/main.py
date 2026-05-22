@@ -5,7 +5,7 @@
 #
 #       Main loop
 #
-#       Copyright 2023 Ian Pilcher <arequipeno@gmail.com>
+#       Copyright 2023, 2026 Ian Pilcher <arequipeno@gmail.com>
 #
 
 import logging
@@ -66,12 +66,20 @@ def _main():
     mcast.init(cfg, args.insecure)
     defsrc = '0.0.0.0'  # sent by sad when no default route exists
     while True:
+        mcast.set_timeout(plugin.next_retry_timeout())
         if (newsrc := mcast.recv()) is None:
+            retried = plugin.retry()
+            if retried and defsrc != '0.0.0.0':
+                plugin.process(defsrc, plugins=retried)
             continue
         if newsrc == defsrc:
             _LOG.debug(f'Default source address ({defsrc}) has not changed')
+            retried = plugin.retry()
+            if retried and defsrc != '0.0.0.0':
+                plugin.process(defsrc, plugins=retried)
             continue
         _LOG.info(f'Default source address changed from {defsrc} to {newsrc}')
+        plugin.retry()
         plugin.process(newsrc)
         defsrc = newsrc
         if args.one_shot:

@@ -5,7 +5,7 @@
 #
 #       Hurricane Electric DNS plug-in
 #
-#       Copyright 2023 Ian Pilcher <arequipeno@gmail.com>
+#       Copyright 2023, 2026 Ian Pilcher <arequipeno@gmail.com>
 #
 
 
@@ -44,7 +44,8 @@ class HEDNSPlugin(sac.plugin.Plugin):
                 _LOG.warning(f'Failed to resolve {ns}: {e}')
         if not nameservers:
             raise sac.plugin.PluginException(
-                    self, 'Failed to resolve any nameservers'
+                    self, 'Failed to resolve any nameservers',
+                    transient=True
                 )
         self.nameservers = list(nameservers)
 
