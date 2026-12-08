@@ -63,7 +63,7 @@ allow sac_t self:udp_socket { create connect read getattr setopt bind };
 
 # rtnetlink socket
 allow sac_t self:netlink_route_socket
-	{ create bind getattr setopt read write nlmsg_read };
+	{ create bind getattr getopt setopt read write nlmsg_read };
 
 # Multicast listener socket
 allow sac_t sac_port_t:udp_socket { name_bind };
@@ -95,7 +95,7 @@ if (sac_allow_http) {
 	allow sac_t self:udp_socket { write };
 
 	# CA certificates (for TLS connection to Hurricane Electric)
-	allow sac_t cert_t:dir { search getattr };
+	allow sac_t cert_t:dir { search getattr read };
 	allow sac_t cert_t:file { read open getattr };
 	allow sac_t cert_t:lnk_file { read };
 
@@ -111,5 +111,4 @@ dontaudit sac_t bin_t:file { execute };
 dontaudit sac_t proc_net_t:lnk_file { read };
 dontaudit sac_t sysfs_t:file { read };
 dontaudit sac_t proc_t:file { read };
-dontaudit sac_t cert_t:dir { search };
 dontaudit sac_t self:tcp_socket { create };
